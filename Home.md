@@ -1,3 +1,11 @@
+# Equipe 04
+* Diego Furtado
+* Elian Pinheiro
+* Joao Roberto
+* Lucas Viana 
+* Davi da Silva
+* Adriano Brandao
+
 ## Atividade 1.1 Validação do Ambiente e Conexão da Placa
 
 Foi necessário tirar do blacklist a esp32;
