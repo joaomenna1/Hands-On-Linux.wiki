@@ -74,3 +74,15 @@ O LDR precisa de um resistor pois:
 
 Contribuidores:
 - Diego Furtado - Prototipação. escrita do código do LDR, fotografia da protoboard e testes.
+
+## Atividade 1.4 Firmware - Implementação do Protocolo de Comunicação Serial
+Esta tarefa envolve a criação do firmware completo para o dispositivo SmartLamp, que gerencia a intensidade do LED e a leitura do sensor de luz (LDR). O foco principal é a implementação do protocolo de comunicação serial via USB.
+
+Nesta atividade foram implementados os seguintes items:
+* Definição dos Pinos e Variáveis. Foi finalizado as definições de pinos (ledPin, ldrPin) e variáveis (ledValue inicial, ldrMax baseado em testes, thresholdValue).
+* Na função loop(), foi implementado a leitura de comandos da Serial. Use Serial.available() e Serial.readStringUntil('\n') para ler comandos completos.
+* Foi implementado a função processCommand(). Processe cada comando recebido, compare com os comandos válidos e execute a ação correspondente, enviando a resposta adequada via Serial.println().
+* Foi implementado a função ledUpdate(). Converta o valor do LED (0-100) para PWM (0-255) e envie para o pino usando analogWrite().
+* Foi implementado a função ldrGetValue(). Leia o valor analógico do LDR com analogRead(), normalize para 0-100 usando ldrMax, e retorne o valor.
+* Foi implementado o envio periódico. Usando millis() para controlar o tempo e enviar RES GET_LDR Z a cada 2 segundos automaticamente, independente de comandos recebidos.
+* Foi testado com Monitor Serial. Use o Monitor Serial da Arduino IDE para enviar comandos e verificar as respostas.
