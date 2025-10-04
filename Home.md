@@ -26,7 +26,7 @@ Foi necessário alterar o valor do bauldrate no código de teste para 921600
 <img width="1920" height="1080" alt="Screenshot_20250930_200531" src="https://github.com/user-attachments/assets/50b5a991-3fa7-45fb-99dd-6384f3cdf086" />
 
 Contrbiuidores:
-- Diego Furtado - comandos linux, testes da placa e screenshot;
+- Diego Furtado, Joao Roberto;
 
 ========================================
 
@@ -89,4 +89,30 @@ Nesta atividade foram implementados os seguintes items:
 
 https://github.com/user-attachments/assets/f7991dfc-2970-4b32-9d42-45f346be0bcd
 
+Contribuintes: Elian Pinheiro, Lucas Viana Torres, Diego Furtado
 
+## 2.1 Tarefa - Driver: Conexão, Configuração e Carregamento
+Nesta atividade foram implementados os seguintes items:
+* Passo 1: Identificar o Dispositivo. Conecte o SmartLamp e use lsusb para encontrar o VendorID e ProductID.
+* Passo 2: Atualizar o Código-Fonte. Em probe_2025.c, substitua os placeholders SUBSTITUA_PELO_VENDORID e SUBSTITUA_PELO_PRODUCTID pelos valores * encontrados (em formato hexadecimal, ex: 0x10C4).
+* Passo 3: Configurar o Blacklist. Edite /etc/modprobe.d/blacklist.conf como sudo e adicione a linha blacklist cp210x para impedir que o driver padrão cp210x seja carregado automaticamente.
+* Passo 4: Compilar o Driver. Execute make para gerar o arquivo probe_2025.ko.
+* Passo 5: Carregar e Verificar. Com o SmartLamp conectado, carregue o driver com sudo insmod probe_2025.ko e verifique os logs com dmesg.
+
+** NESTA ATIVIDADE SEM QUERER SUBI UM COMMIT USANDO UMA CONTA QUE ESTAVA LOGADA EM MINHA MÁQUINA. A conta: PedroAbensur, mas era para ser O-orion(Lucas Viana Torres) **
+
+Contribuientes: Lucas Viana Torres, Elian Pinheiro, Davi da Silva
+
+## 2.2 Tarefa - Driver - Escrevendo para o Dispositivo
+Nesta atividade foram implementados os seguintes itens:
+ Passo 1: Entender o Código Base. Abra o arquivo serial_write_2025.c e analise a estrutura. Observe que a função usb_write_serial está declarada mas não implementada completamente.
+
+* Passo 2: Implementar usb_write_serial. Na função usb_write_serial (aproximadamente linha 116):
+  a) Formate o comando no buffer usb_out_buffer no formato "COMANDO PARAMETRO\n" usando sprintf.
+  b) Envie o buffer pela USB usando usb_bulk_msg. Você precisará descobrir os parâmetros corretos consultando a documentação do kernel ou exemplos    similares.
+  c) Verifique o valor de retorno. Se diferente de 0, imprima uma mensagem de erro e retorne -1.
+  d) Se sucesso, retorne 0.
+* Passo 3: Ativar o Envio no usb_probe. Na função usb_probe (aproximadamente linha 103), descomente a linha que chama usb_write_serial("SET_LED", 100).
+* Passo 4: Compilar e Testar. Execute make para compilar o driver. Com o SmartLamp conectado e firmware rodando, carregue o driver com sudo insmod serial_write_2025.ko.
+
+Contribuintes: Adriano Brandao, Lucas Viana Torres, Elian Pinheiro
