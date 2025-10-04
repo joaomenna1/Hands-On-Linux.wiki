@@ -99,7 +99,7 @@ Nesta atividade foram implementados os seguintes items:
 * Passo 4: Compilar o Driver. Execute make para gerar o arquivo probe_2025.ko.
 * Passo 5: Carregar e Verificar. Com o SmartLamp conectado, carregue o driver com sudo insmod probe_2025.ko e verifique os logs com dmesg.
 
-** NESTA ATIVIDADE SEM QUERER SUBI UM COMMIT USANDO UMA CONTA QUE ESTAVA LOGADA EM MINHA MÁQUINA. A conta: PedroAbensur, mas era para ser O-orion(Lucas Viana Torres) **
+**NESTA ATIVIDADE SEM QUERER SUBI UM COMMIT USANDO UMA CONTA QUE ESTAVA LOGADA EM MINHA MÁQUINA. A conta: PedroAbensur, mas era para ser O-orion(Lucas Viana Torres)**
 
 Contribuientes: Lucas Viana Torres, Elian Pinheiro, Davi da Silva
 
@@ -114,5 +114,7 @@ Nesta atividade foram implementados os seguintes itens:
   d) Se sucesso, retorne 0.
 * Passo 3: Ativar o Envio no usb_probe. Na função usb_probe (aproximadamente linha 103), descomente a linha que chama usb_write_serial("SET_LED", 100).
 * Passo 4: Compilar e Testar. Execute make para compilar o driver. Com o SmartLamp conectado e firmware rodando, carregue o driver com sudo insmod serial_write_2025.ko.
+
+**NESTA ATIVIDADE SEM QUERER SUBI UM COMMIT USANDO UMA CONTA QUE ESTAVA LOGADA EM MINHA MÁQUINA. A conta: PedroAbensur, mas era para ser O-orion(Lucas Viana Torres)**
 
 Contribuintes: Adriano Brandao, Lucas Viana Torres, Elian Pinheiro
