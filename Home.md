@@ -86,3 +86,7 @@ Nesta atividade foram implementados os seguintes items:
 * Foi implementado a função ldrGetValue(). Leia o valor analógico do LDR com analogRead(), normalize para 0-100 usando ldrMax, e retorne o valor.
 * Foi implementado o envio periódico. Usando millis() para controlar o tempo e enviar RES GET_LDR Z a cada 2 segundos automaticamente, independente de comandos recebidos.
 * Foi testado com Monitor Serial. Use o Monitor Serial da Arduino IDE para enviar comandos e verificar as respostas.
+
+https://github.com/user-attachments/assets/f7991dfc-2970-4b32-9d42-45f346be0bcd
+
+
