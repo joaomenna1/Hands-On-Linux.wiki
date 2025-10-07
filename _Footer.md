@@ -1,5 +1,4 @@
 # Tarefa 2.1: Driver - Conexão, Configuração e Carregamento
-- Adicionar descrição e evidencias aqui
 
 Foi realizado o passo a passo para configurar o ambiente para que o driver mínimo consiga ser compilado, carregado e conectado ao dispositivo USB corretamente, utilizando as ferramentas:
 
