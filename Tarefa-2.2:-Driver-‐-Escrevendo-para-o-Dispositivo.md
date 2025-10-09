@@ -16,16 +16,17 @@ A comunicação entre um driver de kernel e um dispositivo USB serial, como o CP
 Esta tarefa foca na implementação da função que envia os dados (usb_bulk_msg) e sua integração no fluxo de inicialização do driver (probe).
 Implementação Passo a Passo
 O código base fornecido já continha a estrutura do driver, incluindo as funções usb_probe e usb_disconnect, além de um esqueleto da função usb_write_serial. A implementação seguiu três passos principais:
-Passo 1: Ajuste do Baud Rate
-O firmware do ESP32 foi programado para operar a 115200 bps. O código original do driver estava configurado para 9600 bps. O primeiro passo foi alinhar essa configuração na função smartlamp_config_serial para garantir que o dispositivo e o driver "falem a mesma língua".
+
+## Passo 1: Ajuste do Baud Rate
+
+O firmware do ESP32 foi programado para operar a 9600 bps. O código original do driver estava configurado para 9600 bps. O primeiro passo foi alinhar essa configuração na função smartlamp_config_serial para garantir que o dispositivo e o driver "falem a mesma língua".
 
 Arquivo: serial_write_2025.c
 
-`// ... na função smartlamp_config_serial ...
-// Ajustado para corresponder ao baud rate do firmware do ESP32
-u32 baudrate = 115200; 
-// ...
 `
+u32 baudrate = 9600;
+`
+
 ## Passo 2: Implementação da Função usb_write_serial
 
 Esta foi a parte central da tarefa. A função foi preenchida para formatar e enviar um comando para o dispositivo.
@@ -36,26 +37,42 @@ Verificação de Erro: O valor de retorno de usb_bulk_msg foi verificado. Um ret
 Arquivo: serial_write_2025.c
 
 `static int usb_write_serial(char *cmd, int param) {
-int ret, actual_len;
+    int ret, actual_len;
 
-printk(KERN_INFO "SmartLamp: Enviando comando: %s %d\n", cmd, param);
+    printk(KERN_INFO "SmartLamp: Enviando comando: %s %d\n", cmd, param);
 
-// Formata o comando no buffer de saída
-sprintf(usb_out_buffer, "%s %d\n", cmd, param);
+    // Formata o comando no buffer de saída
+    sprintf(usb_out_buffer, "%s %d\n", cmd, param);
 
-// Envia o buffer pela USB usando usb_bulk_msg
-ret = usb_bulk_msg(smartlamp_device, usb_sndbulkpipe(smartlamp_device, usb_out),
+    // Envia o buffer pela USB usando usb_bulk_msg
+    ret = usb_bulk_msg(smartlamp_device, usb_sndbulkpipe(smartlamp_device, usb_out),
                        usb_out_buffer, strlen(usb_out_buffer), &actual_len, 1000);
 
-// Verifica o valor de retorno
-if (ret) {
+    // Verifica o valor de retorno
+    if (ret) {
         printk(KERN_ERR "SmartLamp: Erro ao enviar comando via bulk message (código: %d)\n", ret);
         return ret;
-}
+    }
 
-printk(KERN_INFO "SmartLamp: Comando enviado com sucesso (%d bytes).\n", actual_len);
-return 0;
-}`
+    printk(KERN_INFO "SmartLamp: Comando enviado com sucesso (%d bytes).\n", actual_len);
+    return 0;
+}
+`
+
+## Passo 3: Ativação do Envio no usb_probe
+
+Finalmente, para que o comando fosse enviado no momento da inicialização, a chamada para usb_write_serial foi descomentada dentro da função usb_probe. Esta função é executada pelo kernel assim que o dispositivo correspondente ao VendorID e ProductID é conectado.
+Arquivo: serial_write_2025.c
+
+`// ... na função usb_probe ...
+// A linha foi descomentada para chamar a função de escrita.
+ret = usb_write_serial("SET_LED", 100);
+if (ret) {
+    printk(KERN_ERR "SmartLamp: Falha ao enviar o comando inicial.\n");
+}
+// ...
+`
+
 
 Segue abaixo a imagem que evidencia as trocas de mensagens entre os equipamentos:
 
